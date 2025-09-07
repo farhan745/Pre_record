@@ -3,10 +3,11 @@
 {% block title %}Login{% endblock %}
 
 {% block content %}
-<div class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
-  <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md border border-gray-200">
+<div class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 transition-colors duration-300">
+  <div class="bg-white dark:bg-gray-800 shadow-2xl rounded-2xl p-8 w-full max-w-md border border-gray-200 dark:border-gray-700 transition-colors duration-300">
+    
     <!-- Title -->
-    <h2 class="text-3xl font-extrabold mb-6 text-center text-blue-600 tracking-tight">
+    <h2 class="text-3xl font-extrabold mb-6 text-center text-blue-600 dark:text-blue-400 tracking-tight">
       Welcome Back 👋
     </h2>
 
@@ -16,16 +17,7 @@
         {% for message in messages %}
           <div
             class="flex items-center justify-between px-4 py-3 rounded-lg shadow-md text-white animate-fade-in-down
-            {% if message.tags == 'success' %}
-              bg-green-500
-            {% elif message.tags == 'error' %}
-              bg-red-500
-            {% elif message.tags == 'warning' %}
-              bg-yellow-500
-            {% else %}
-              bg-blue-500
-            {% endif %}
-          ">
+            {% if message.tags == 'success' %} bg-green-500 {% elif message.tags == 'error' %} bg-red-500 {% elif message.tags == 'warning' %} bg-yellow-500 {% else %} bg-blue-500 {% endif %}">
             <span>{{ message }}</span>
             <button onclick="this.parentElement.remove()" class="ml-4 font-bold">✖</button>
           </div>
@@ -39,20 +31,20 @@
       {{ form|crispy }}
 
       <button type="submit"
-        class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold shadow-md
-               transition-all duration-300 hover:bg-blue-700 hover:scale-[1.02] active:scale-95">
+        class="w-full bg-blue-600 dark:bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold shadow-md
+               transition-all duration-300 hover:bg-blue-700 dark:hover:bg-blue-600 hover:scale-[1.02] active:scale-95">
         🔐 Login
       </button>
     </form>
 
     <!-- Links -->
     <div class="mt-6 text-center space-y-2">
-      <p class="text-gray-600">
+      <p class="text-gray-600 dark:text-gray-300">
         Don’t have an account?
-        <a href="{% url 'register' %}" class="text-blue-600 hover:underline font-medium">Sign Up</a>
+        <a href="{% url 'register' %}" class="text-blue-600 dark:text-blue-400 hover:underline font-medium">Sign Up</a>
       </p>
       <p>
-        <a href="{% url 'password_reset' %}" class="text-sm text-gray-500 hover:text-blue-600">
+        <a href="{% url 'password_reset' %}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
           Forgot your password?
         </a>
       </p>

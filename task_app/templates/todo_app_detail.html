@@ -1,4 +1,39 @@
 {% extends 'base.html' %}
+{% block title %}Task Detail{% endblock %}
+
 {% block content %}
+<div class="container mx-auto mt-10 px-4">
+
+  <!-- Task Card -->
+  <div class="max-w-xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-6 transition transform hover:scale-[1.02] hover:shadow-xl duration-300">
     
+    <!-- Task Title -->
+    <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-3">{{ task.title }}</h2>
+    
+    <!-- Task Status -->
+    {% if task.completed %}
+      <span class="inline-block px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-semibold mb-4">✅ Completed</span>
+    {% else %}
+      <span class="inline-block px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-sm font-semibold mb-4">⏳ Pending</span>
+    {% endif %}
+
+    <!-- Task Description -->
+    {% if task.description %}
+      <p class="text-gray-700 dark:text-gray-300 mb-4">{{ task.description }}</p>
+    {% else %}
+      <p class="text-gray-500 dark:text-gray-400 mb-4 italic">No description provided.</p>
+    {% endif %}
+
+    <!-- Created By -->
+    <p class="text-gray-600 dark:text-gray-300 text-sm mb-6">👤 Created by: {{ task.user.username }}</p>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4">
+      <a href="{% url 'task-update' task.id %}" class="flex-1 px-4 py-2 text-center bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">✏️ Edit</a>
+      <a href="{% url 'task-delete' task.id %}" class="flex-1 px-4 py-2 text-center bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700 transition">🗑️ Delete</a>
+      <a href="{% url 'task-list' %}" class="flex-1 px-4 py-2 text-center bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-white rounded-lg font-semibold hover:bg-gray-400 dark:hover:bg-gray-600 transition">🏠 Back to Tasks</a>
+    </div>
+
+  </div>
+</div>
 {% endblock %}
